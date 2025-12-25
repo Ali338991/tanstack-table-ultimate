@@ -2,7 +2,7 @@
   "name": "react-tanstack-table-ultimate",
   "version": "1.0.0",
   "description": "A high-performance, feature-rich React data table built on TanStack Table with drag-drop, selection management, and sectioned views",
-  "author": "PerDiem Inc.",
+  "author": "Ali338991",
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -47,18 +47,21 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/perdieminc/tanstack-table-ultimate"
+    "url": "git+https://github.com/Ali338991/tanstack-table-ultimate.git"
   },
-  "homepage": "https://github.com/perdieminc/tanstack-table-ultimate#readme",
+  "homepage": "https://github.com/Ali338991/tanstack-table-ultimate#readme",
   "bugs": {
-    "url": "https://github.com/perdieminc/tanstack-table-ultimate/issues"
+    "url": "https://github.com/Ali338991/tanstack-table-ultimate/issues"
   },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "release:patch": "npm version patch && npm publish && git push --follow-tags",
+    "release:minor": "npm version minor && npm publish && git push --follow-tags",
+    "release:major": "npm version major && npm publish && git push --follow-tags"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

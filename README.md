@@ -54,13 +54,7 @@ const data: User[] = [
 ];
 
 function App() {
-  return (
-    <DataTable
-      columns={columns}
-      data={data}
-      idField="id"
-    />
-  );
+  return <DataTable columns={columns} data={data} idField="id" />;
 }
 ```
 
@@ -72,7 +66,7 @@ import { DataTable } from "@tanstack-table-ultimate/react";
 
 function App() {
   const [page, setPage] = useState(1);
-  
+
   return (
     <DataTable
       columns={columns}
@@ -94,7 +88,12 @@ import { DataTable } from "@tanstack-table-ultimate/react";
 
 function App() {
   const handleDragEnd = (result, sectionId) => {
-    console.log("Moved from", result.source.index, "to", result.destination.index);
+    console.log(
+      "Moved from",
+      result.source.index,
+      "to",
+      result.destination.index
+    );
   };
 
   return (
@@ -112,7 +111,10 @@ function App() {
 ## With Sections
 
 ```tsx
-import { DataTable, DataTableSectionItem } from "@tanstack-table-ultimate/react";
+import {
+  DataTable,
+  DataTableSectionItem,
+} from "@tanstack-table-ultimate/react";
 
 const sections: DataTableSectionItem<User>[] = [
   {
@@ -146,11 +148,15 @@ function App() {
 Using the built-in Zustand selection store:
 
 ```tsx
-import { DataTable, useSelectedRows, selectionActions } from "@tanstack-table-ultimate/react";
+import {
+  DataTable,
+  useSelectedRows,
+  selectionActions,
+} from "@tanstack-table-ultimate/react";
 
 function App() {
   const selectedUsers = useSelectedRows<User>("my-table");
-  
+
   const handleClearSelection = () => {
     selectionActions.clearSelection("my-table");
   };
@@ -159,7 +165,7 @@ function App() {
     <div>
       <p>Selected: {selectedUsers.length}</p>
       <button onClick={handleClearSelection}>Clear</button>
-      
+
       <DataTable
         columns={columns}
         data={data}
@@ -177,7 +183,11 @@ function App() {
 You can replace the default UI components with your own:
 
 ```tsx
-import { DataTable, CheckboxRenderProps, PaginationRenderProps } from "@tanstack-table-ultimate/react";
+import {
+  DataTable,
+  CheckboxRenderProps,
+  PaginationRenderProps,
+} from "@tanstack-table-ultimate/react";
 
 // Custom checkbox using your UI library
 const MyCheckbox: React.FC<CheckboxRenderProps> = ({
@@ -207,8 +217,13 @@ const MyPagination: React.FC<PaginationRenderProps> = ({
     <button onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
       Previous
     </button>
-    <span>Page {page} of {totalPages}</span>
-    <button onClick={() => onPageChange(page + 1)} disabled={page >= totalPages}>
+    <span>
+      Page {page} of {totalPages}
+    </span>
+    <button
+      onClick={() => onPageChange(page + 1)}
+      disabled={page >= totalPages}
+    >
       Next
     </button>
   </div>
@@ -232,34 +247,34 @@ function App() {
 
 ### DataTable Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `columns` | `ColumnDef<TData, TValue>[]` | Required | Column definitions |
-| `data` | `TData[]` | Required | Data array |
-| `sections` | `DataTableSectionItem<TData>[]` | - | Grouped data sections |
-| `idField` | `string` | - | Field to use as row ID |
-| `tableId` | `string` | - | Unique ID for selection store |
-| `page` | `number` | - | Current page (1-indexed) |
-| `setPage` | `(page: number) => void` | - | Page change handler |
-| `total` | `number` | - | Total row count |
-| `limit` | `number` | `10` | Rows per page |
-| `hidePagination` | `boolean` | `false` | Hide pagination |
-| `enableRowSelection` | `boolean \| (row) => boolean` | `false` | Enable row selection |
-| `enableSectionSelection` | `boolean` | `false` | Enable section selection |
-| `enableRowDrag` | `boolean` | `false` | Enable drag and drop |
-| `isDragDisabled` | `boolean` | `false` | Disable drag temporarily |
-| `showDragableIcon` | `boolean` | `true` | Show drag handle icon |
-| `onRowDragEnd` | `(result, sectionId?) => void` | - | Drag end handler |
-| `isLoading` | `boolean` | `false` | Show loading skeletons |
-| `initialSorting` | `SortingState` | `[]` | Initial sort state |
-| `emptyStateMessage` | `string \| ReactNode` | `"No data available"` | Empty state content |
-| `className` | `string` | - | Container class |
-| `rowClassName` | `string \| (row) => string` | - | Row class |
-| `headerClassName` | `string` | - | Header class |
-| `cellClassName` | `string` | - | Cell class |
-| `outerShadow` | `boolean` | `true` | Show container shadow |
-| `showDivider` | `boolean` | `true` | Show row dividers |
-| `components` | `CustomUIComponents` | - | Custom UI components |
+| Prop                     | Type                            | Default               | Description                   |
+| ------------------------ | ------------------------------- | --------------------- | ----------------------------- |
+| `columns`                | `ColumnDef<TData, TValue>[]`    | Required              | Column definitions            |
+| `data`                   | `TData[]`                       | Required              | Data array                    |
+| `sections`               | `DataTableSectionItem<TData>[]` | -                     | Grouped data sections         |
+| `idField`                | `string`                        | -                     | Field to use as row ID        |
+| `tableId`                | `string`                        | -                     | Unique ID for selection store |
+| `page`                   | `number`                        | -                     | Current page (1-indexed)      |
+| `setPage`                | `(page: number) => void`        | -                     | Page change handler           |
+| `total`                  | `number`                        | -                     | Total row count               |
+| `limit`                  | `number`                        | `10`                  | Rows per page                 |
+| `hidePagination`         | `boolean`                       | `false`               | Hide pagination               |
+| `enableRowSelection`     | `boolean \| (row) => boolean`   | `false`               | Enable row selection          |
+| `enableSectionSelection` | `boolean`                       | `false`               | Enable section selection      |
+| `enableRowDrag`          | `boolean`                       | `false`               | Enable drag and drop          |
+| `isDragDisabled`         | `boolean`                       | `false`               | Disable drag temporarily      |
+| `showDragableIcon`       | `boolean`                       | `true`                | Show drag handle icon         |
+| `onRowDragEnd`           | `(result, sectionId?) => void`  | -                     | Drag end handler              |
+| `isLoading`              | `boolean`                       | `false`               | Show loading skeletons        |
+| `initialSorting`         | `SortingState`                  | `[]`                  | Initial sort state            |
+| `emptyStateMessage`      | `string \| ReactNode`           | `"No data available"` | Empty state content           |
+| `className`              | `string`                        | -                     | Container class               |
+| `rowClassName`           | `string \| (row) => string`     | -                     | Row class                     |
+| `headerClassName`        | `string`                        | -                     | Header class                  |
+| `cellClassName`          | `string`                        | -                     | Cell class                    |
+| `outerShadow`            | `boolean`                       | `true`                | Show container shadow         |
+| `showDivider`            | `boolean`                       | `true`                | Show row dividers             |
+| `components`             | `CustomUIComponents`            | -                     | Custom UI components          |
 
 ### Selection Hooks
 
@@ -303,4 +318,4 @@ const ids = selectionActions.getSelectedIds(tableId);
 
 ## License
 
-MIT © PerDiem Inc.
+MIT © [Ali338991](https://github.com/Ali338991)
