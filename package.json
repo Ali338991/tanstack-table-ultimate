@@ -1,6 +1,6 @@
 {
   "name": "react-tanstack-table-ultimate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A high-performance, feature-rich React data table built on TanStack Table with drag-drop, selection management, and sectioned views",
   "author": "Ali338991",
   "license": "MIT",
